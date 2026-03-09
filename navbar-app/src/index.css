@@ -1,0 +1,53 @@
+/* Navbar Container */
+
+.react-nav-container{
+
+background:#222;
+padding:15px;
+
+}
+
+/* Menu */
+
+.react-nav-menu{
+
+display:flex;
+justify-content:center;
+gap:30px;
+list-style:none;
+margin:0;
+padding:0;
+
+}
+
+/* Links */
+
+.react-nav-item{
+
+color:white;
+cursor:pointer;
+padding:8px 15px;
+font-size:18px;
+border-radius:6px;
+
+transition:all 0.3s ease;
+
+}
+
+/* Hover Effect */
+
+.react-nav-item:hover{
+
+background:#444;
+transform:scale(1.1);
+
+}
+
+/* Active Link */
+
+.react-nav-active{
+
+background:#007bff;
+color:white;
+
+}

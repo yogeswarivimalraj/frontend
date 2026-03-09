@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Responsive Carousel</title>
+
+<style>
+
+/* Page Style */
+
+body{
+margin:0;
+font-family:Arial;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+
+/* Carousel Container */
+
+.carousel{
+width:80%;
+max-width:900px;
+overflow:hidden;
+position:relative;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+
+/* Slides */
+
+.slides{
+display:flex;
+transition:transform 0.6s ease;
+}
+
+
+/* Image */
+
+.slides img{
+width:100%;
+height:450px;
+object-fit:cover;
+}
+
+
+/* Indicators */
+
+.indicators{
+position:absolute;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:10px;
+}
+
+.dot{
+width:12px;
+height:12px;
+border-radius:50%;
+background:white;
+opacity:0.6;
+cursor:pointer;
+}
+
+.dot.active{
+opacity:1;
+background:#333;
+}
+
+
+/* 📱 Mobile */
+
+@media(max-width:600px){
+
+.carousel{
+width:90%;
+}
+
+.slides img{
+height:250px;
+}
+
+}
+
+
+/* 💻 Tablet */
+
+@media(min-width:601px) and (max-width:900px){
+
+.carousel{
+width:100%;
+}
+
+.slides img{
+height:350px;
+}
+
+}
+
+
+/* 🖥 Laptop/Desktop */
+
+@media(min-width:901px){
+
+.carousel{
+width:800px;
+}
+
+.slides img{
+height:450px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="carousel" id="carousel">
+
+<div class="slides">
+
+<img src="https://picsum.photos/id/1015/900/500">
+<img src="https://picsum.photos/id/1016/900/500">
+<img src="https://picsum.photos/id/1018/900/500">
+
+</div>
+
+<div class="indicators">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+</div>
+
+
+
+<script>
+
+const slides = document.querySelector(".slides");
+const dots = document.querySelectorAll(".dot");
+const carousel = document.getElementById("carousel");
+
+let index = 0;
+let interval;
+
+
+/* Show Slide */
+
+function showSlide(i){
+
+index = i;
+
+slides.style.transform = "translateX(-" + index * 100 + "%)";
+
+dots.forEach(dot => dot.classList.remove("active"));
+dots[index].classList.add("active");
+
+}
+
+
+/* Auto Play */
+
+function startAutoPlay(){
+
+interval = setInterval(()=>{
+
+index++;
+
+if(index >= dots.length){
+index = 0;
+}
+
+showSlide(index);
+
+},3000);
+
+}
+
+
+/* Pause */
+
+function stopAutoPlay(){
+clearInterval(interval);
+}
+
+
+/* Dot Click */
+
+dots.forEach((dot,i)=>{
+dot.addEventListener("click",()=>{
+showSlide(i);
+});
+});
+
+
+/* Hover Pause */
+
+carousel.addEventListener("mouseenter",stopAutoPlay);
+carousel.addEventListener("mouseleave",startAutoPlay);
+
+
+/* Start */
+
+startAutoPlay();
+
+</script>
+
+
+</body>
+</html>
